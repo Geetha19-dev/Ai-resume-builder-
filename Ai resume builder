@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Resume Builder</title>
+  <style>
+    body { font-family: Arial; margin: 40px; }
+    input, textarea { width: 100%; margin: 5px 0; padding: 8px; }
+    button { padding: 10px 20px; background: #4CAF50; color: white; border: none; cursor: pointer; }
+    #output { margin-top: 20px; border: 1px solid #ccc; padding: 20px; }
+  </style>
+</head>
+<body>
+  <h1>AI Resume Builder</h1>
+
+  <p>Fill in your details below:</p>
+  <input id="name" placeholder="Full Name" />
+  <input id="email" placeholder="Email Address" />
+  <textarea id="skills" placeholder="Skills (e.g., Python, HTML, AI)"></textarea>
+  <textarea id="education" placeholder="Education Details"></textarea>
+  <textarea id="experience" placeholder="Work Experience"></textarea>
+
+  <button onclick="generateResume()">Generate Resume</button>
+
+  <div id="output"></div>
+
+  <script>
+    function generateResume() {
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const skills = document.getElementById('skills').value;
+      const education = document.getElementById('education').value;
+      const experience = document.getElementById('experience').value;
+
+      const resume = `
+        <h2>${name}</h2>
+        <p><strong>Email:</strong> ${email}</p>
+        <h3>Skills</h3><p>${skills}</p>
+        <h3>Education</h3><p>${education}</p>
+        <h3>Experience</h3><p>${experience}</p>
+      `;
+      document.getElementById('output').innerHTML = resume;
+    }
+  </script>
+</body>
+</html>
